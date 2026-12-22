@@ -2,10 +2,27 @@
   "name": "git-branching-workflows",
   "version": "1.0.0",
   "description": "Basic calculator app",
-  "main": "index.js",
+  "main": "BackEnd/index.js",
+  "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node BackEnd/index.js",
+    "server": "node --watch BackEnd/index.js",
+    "client": "vite --config FrontEnd/vite.config.js",
+    "build": "vite build --config FrontEnd/vite.config.js",
+    "dev": "concurrently -k \"npm:server\" \"npm:client\"",
+    "test": "echo \"No automated tests configured\""
   },
   "author": "Swagat Chougule",
-  "license": "ISC"
+  "license": "ISC",
+  "dependencies": {
+    "@vitejs/plugin-react": "^5.0.0",
+    "concurrently": "^9.2.0",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "mongoose": "^8.24.15",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "vite": "^7.1.5"
+  }
 }
